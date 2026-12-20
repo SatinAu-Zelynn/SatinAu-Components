@@ -14,82 +14,78 @@
   limitations under the License.
 */
 
-/* --- Segmented Control (分段控制器) 统一逻辑（以 SatinAu 个人网站 common.js 为基准） --- */
-function initSegmentedControls() {
-  const controls = document.querySelectorAll('.segmented-control');
+/* Segmented Control (分段控制器) 统一逻辑（以 SatinAu 个人网站 common.js 为基准，IIFE 隔离避免全局命名冲突） */
+(function () {
+  if (window.__satinAuSegmentedInitialized) return;
+  window.__satinAuSegmentedInitialized = true;
 
-  controls.forEach(control => {
-    // 检查是否已经初始化过滑块，防止重复添加
-    let glider = control.querySelector('.segment-glider');
-    if (!glider) {
-      glider = document.createElement('div');
-      glider.classList.add('segment-glider');
-      control.prepend(glider);
-    }
+  function initSegmentedControls() {
+    const controls = document.querySelectorAll('.segmented-control');
 
-    const buttons = control.querySelectorAll('button');
+    controls.forEach(control => {
+      // 检查是否已经初始化过滑块，防止重复添加
+      let glider = control.querySelector('.segment-glider');
+      if (!glider) {
+        glider = document.createElement('div');
+        glider.classList.add('segment-glider');
+        control.prepend(glider);
+      }
 
-    // 移动滑块到指定按钮
-    const moveGliderTo = (btn) => {
-      if (!btn) return;
-      
-      // 获取相对定位数据
-      const left = btn.offsetLeft;
-      const width = btn.offsetWidth;
+      const buttons = control.querySelectorAll('button');
 
-      glider.style.width = `${width}px`;
-      glider.style.transform = `translateX(${left}px)`;
-    };
+      // 移动滑块到指定按钮
+      const moveGliderTo = (btn) => {
+        if (!btn) return;
+        const left = btn.offsetLeft;
+        const width = btn.offsetWidth;
+        glider.style.width = `${width}px`;
+        glider.style.transform = `translateX(${left}px)`;
+      };
 
-    // 初始化位置
-    // 优先找有 active 类的，否则默认第一个
-    const currentActive = control.querySelector('button.active') || buttons[0];
-    if (currentActive) {
-      currentActive.classList.add('active');
-      // 确保在 DOM 渲染完成后再计算位置，避免宽度为 0
-      requestAnimationFrame(() => moveGliderTo(currentActive));
-    }
+      // 初始化位置
+      const currentActive = control.querySelector('button.active') || buttons[0];
+      if (currentActive) {
+        currentActive.classList.add('active');
+        requestAnimationFrame(() => moveGliderTo(currentActive));
+      }
 
-    // 防止重复绑定事件
-    if (control.dataset.segmentedInit === 'true') {
-      return;
-    }
-    control.dataset.segmentedInit = 'true';
+      // 防止重复绑定事件
+      if (control.dataset.segmentedInit === 'true') {
+        return;
+      }
+      control.dataset.segmentedInit = 'true';
 
-    // 绑定点击事件
-    buttons.forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        // 视觉切换
-        buttons.forEach(b => b.classList.remove('active'));
-        e.currentTarget.classList.add('active');
-        
-        // 移动滑块
-        moveGliderTo(e.currentTarget);
+      // 绑定点击事件
+      buttons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          buttons.forEach(b => b.classList.remove('active'));
+          e.currentTarget.classList.add('active');
+          moveGliderTo(e.currentTarget);
+        });
       });
+
+      const syncActiveGlider = () => {
+        const activeBtn = control.querySelector('button.active');
+        if (activeBtn) moveGliderTo(activeBtn);
+      };
+
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => {
+          requestAnimationFrame(syncActiveGlider);
+        });
+        ro.observe(control);
+      }
+
+      window.addEventListener('resize', syncActiveGlider);
     });
+  }
 
-    const syncActiveGlider = () => {
-      const activeBtn = control.querySelector('button.active');
-      if (activeBtn) moveGliderTo(activeBtn);
-    };
+  window.initSegmentedControls = initSegmentedControls;
 
-    if (typeof ResizeObserver !== 'undefined') {
-      const ro = new ResizeObserver(() => {
-        requestAnimationFrame(syncActiveGlider);
-      });
-      ro.observe(control);
-    }
-
-    // 监听窗口调整，修正滑块位置
-    window.addEventListener('resize', syncActiveGlider);
-  });
-}
-
-window.initSegmentedControls = initSegmentedControls;
-
-// 页面加载完成后立即初始化
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initSegmentedControls);
-} else {
-  initSegmentedControls();
-}
+  // 页面加载完成后立即初始化
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSegmentedControls);
+  } else {
+    initSegmentedControls();
+  }
+})();
