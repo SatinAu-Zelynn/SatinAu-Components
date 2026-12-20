@@ -1,0 +1,106 @@
+/*
+  Copyright 2025-2026 缎金SatinAu
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+*/
+
+/* ========== 卡片布局 ========== */
+.contact-wrapper, .lang-wrapper { 
+  display: grid; 
+  gap: 18px; 
+  margin-top: 30px; 
+  grid-template-columns: 
+  repeat(auto-fit, minmax(260px, 1fr)); 
+}
+
+/* 卡片液态玻璃效果 */
+.contact-card {
+  display: flex; align-items: center; gap: 14px; padding: 20px 18px;
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  background: light-dark(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1));
+  border: 1px solid light-dark(rgba(255, 255, 255, 0.25), rgba(255,255,255,0.12));
+  border-radius: var(--border-radius-lg);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.12), inset 0 0 20px rgba(255,255,255,0.08);
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              background 0.5s ease;
+  will-change: transform, box-shadow;
+  isolation: isolate;
+}
+
+/* ========== 设置页面 - 功能开关 ========== */
+.settings-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  background: light-dark(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1));
+  border: 1px solid light-dark(rgba(255, 255, 255, 0.25), rgba(255,255,255,0.12));
+  border-radius: var(--border-radius-lg);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.12), inset 0 0 20px rgba(255,255,255,0.08);
+  width: 100%;
+  max-width: 100%;
+  margin: 20px auto;
+  box-sizing: border-box;
+  scroll-margin-top: 50vh;
+}
+
+/* ========== 设置组合卡片 (Setting Item Group) ========== */
+.setting-item-group {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin: 20px auto;
+  box-sizing: border-box;
+  scroll-margin-top: 50vh;
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  background: light-dark(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1));
+  border: 1px solid light-dark(rgba(255, 255, 255, 0.25), rgba(255,255,255,0.12));
+  border-radius: var(--border-radius-lg);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.12), inset 0 0 20px rgba(255,255,255,0.08);
+  transition: box-shadow 0.3s ease;
+}
+
+.setting-item-group .setting-item {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  scroll-margin-top: 0;
+}
+
+.setting-label {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 4px;
+  font-weight: 500;
+}

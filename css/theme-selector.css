@@ -1,0 +1,92 @@
+/*
+  Copyright 2025-2026 缎金SatinAu
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+*/
+
+/* ========== 主题色选择器 ========== */
+.setting-item:has(.theme-selector-wrapper) {
+  container-type: inline-size;
+  gap: 16px;
+}
+
+.setting-item:has(.theme-selector-wrapper) > label {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.theme-selector-wrapper {
+  display: grid;
+  grid-template-columns: repeat(6, auto);
+  gap: 12px;
+  justify-content: end; /* 靠右对齐，与Toggle Switch保持一致 */
+  justify-items: center;
+}
+
+/* 宽度不足以单行容纳 6 个色块时，直接等分为 2 行 × 3 个 */
+@container (max-width: 340px) {
+  .theme-selector-wrapper {
+    grid-template-columns: repeat(3, auto);
+  }
+}
+
+/* 极窄视口下等分为 3 行 × 2 个 */
+@container (max-width: 220px) {
+  .theme-selector-wrapper {
+    grid-template-columns: repeat(2, auto);
+  }
+}
+
+.color-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: var(--custom-cursor, pointer);
+  position: relative;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  border: 2px solid rgba(255,255,255,0.2); /* 默认微弱描边 */
+}
+
+/* 悬停效果 */
+@media (hover: hover) {
+  .color-swatch:hover {
+    transform: scale(1.15);
+    z-index: 2;
+  }
+}
+
+/* 选中状态：外圈光环 */
+.color-swatch.selected {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 2px var(--word-color), 0 4px 12px rgba(0,0,0,0.2);
+  border-color: transparent;
+}
+
+/* 选中状态下的对勾 (可选，这里用纯CSS画一个小点或对勾) */
+.color-swatch.selected::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px; height: 10px;
+  background-color: #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popIn {
+  from { transform: translate(-50%, -50%) scale(0); }
+  to { transform: translate(-50%, -50%) scale(1); }
+}

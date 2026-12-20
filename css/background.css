@@ -1,0 +1,82 @@
+/*
+  Copyright 2025-2026 缎金SatinAu
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+*/
+
+/* 流光色块基础样式 */
+.color-bg {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(var(--color-bg-blur, 80px)); /* 边缘模糊扩散，过渡自然 */
+  opacity: var(--color-bg-opacity, 0.32); /* 浅色模式色块透明度 */
+  z-index: var(--color-bg-z-index, -1); /* 置于最底层，不遮挡原有内容 */
+  transition: none;
+  pointer-events: none;
+}
+
+/* 4个色块的颜色与位置 */
+.color-bg-1 {
+  width: var(--color-bg-size, 400px); height: var(--color-bg-size, 400px);
+  background: #00FFCC;
+  top: 60%; left: 40%;
+  animation: color1Move 20s ease-in-out infinite alternate;
+}
+.color-bg-2 {
+  width: var(--color-bg-size, 400px); height: var(--color-bg-size, 400px);
+  background: #FFE92C;
+  top: 0%; left: 20%;
+  animation: color2Move 20s ease-in-out infinite alternate;
+}
+.color-bg-3 {
+  width: var(--color-bg-size, 400px); height: var(--color-bg-size, 400px);
+  background: #5E447B;
+  top: 60%; left: 20%;
+  animation: color3Move 20s ease-in-out infinite alternate;
+}
+.color-bg-4 {
+  width: var(--color-bg-size, 400px); height: var(--color-bg-size, 400px);
+  background: #FF9999;
+  top: 0%; left: 40%;
+  animation: color4Move 20s ease-in-out infinite alternate;
+}
+
+/* 色块运动关键帧 */
+@keyframes color1Move {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-63%, 0%); }
+  50% { transform: translate(-63%, -83%); }
+  75% { transform: translate(0%, -83%); }
+  100% { transform: translate(0, 0); }
+}
+@keyframes color2Move {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(63%, 0%); }
+  50% { transform: translate(63%, 83%); }
+  75% { transform: translate(0%, 83%); }
+  100% { transform: translate(0, 0); }
+}
+@keyframes color3Move {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(0%, -83%); }
+  50% { transform: translate(63%, -83%); }
+  75% { transform: translate(63%, 0%); }
+  100% { transform: translate(0, 0); }
+}
+@keyframes color4Move {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(0%, 83%); }
+  50% { transform: translate(-63%, 83%); }
+  75% { transform: translate(-63%, 0%); }
+  100% { transform: translate(0, 0); }
+}

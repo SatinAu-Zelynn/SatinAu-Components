@@ -1,0 +1,90 @@
+/*
+  Copyright 2025-2026 缎金SatinAu
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+*/
+
+/* 通用遮罩 */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+  z-index: 9980;
+
+  &.show { opacity: 1; pointer-events: auto; }
+}
+
+/* 通用模态框 */
+.modal {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  background: light-dark(rgba(255,255,255,0.3), rgba(255,255,255,0.1));
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: var(--border-radius-lg);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.25), inset 0 0 30px rgba(255,255,255,0.12);
+  padding: 20px;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.4s cubic-bezier(0.22, 1.4, 0.36, 1);
+  z-index: 9981;
+  color: var(--word-color);
+  
+  &.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    pointer-events: auto;
+  }
+}
+
+/* iOS 弹窗（复用 .modal） */
+.ios-alert {
+  width: 300px;
+  overflow: hidden;
+  p { margin: 0 0 14px; font-size: 15px; font-weight: 500; color: var(--word-color); }
+
+  /* iOS 弹窗按钮：竖直堆叠 + 胶囊形状 */
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+    border-top: none;
+  }
+
+  button {
+    padding: 12px 0;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--border-radius-md);
+    background: light-dark(rgba(255,255,255,0.6), rgba(40,40,40,0.6));
+    color: var(--primary-color);
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease, background 0.3s ease;
+    &.cancel { color: light-dark(#ff3b30, #ff453a); }
+    &.confirm { color: var(--primary-color); }
+    @media (hover: hover) {
+      &:hover { background: light-dark(rgba(255,255,255,0.75), rgba(60,60,60,0.75)); }
+    }
+    &:active { transform: scale(0.96); filter: brightness(0.9); }
+  }
+}

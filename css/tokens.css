@@ -1,0 +1,155 @@
+/*
+  Copyright 2025-2026 缎金SatinAu
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+*/
+
+/* ========== 全局基础 ========== */
+:root{
+  --nav-height: 68px; /* 底栏高度，用于预留滚动空间 */
+  --nav-desktop-max-width: 600px; /* 桌面端导航栏最大宽度 */
+  --primary-color: light-dark(#007aff, #0a84ff); /* 主色调 */
+  --word-color: light-dark(#111, #f5f5f5); /* 文字颜色 */
+  --filter-blur:blur(22px) saturate(180%); /* 背景模糊 */
+  --border-radius-sm: 10px;
+  --border-radius-md: 14px;
+  --border-radius-lg: 20px;
+  --border-radius-xl: 22px;
+  --custom-cursor: url('/public/cursor.Daeq1_K3.cur') 12 4, auto;
+  --font-sans: "Google Sans Flex", MiSans, sans-serif; /* 默认无衬线 */
+  --font-serif: "Noto Serif SC", serif; /* 衬线体 */
+  --font-mono: "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --global-font: var(--font-sans); /* 当前应用字体 */
+  --font-variation: 'ROND' 100; /* 无衬线字型 Roundness 设为 100 */
+}
+
+/* 强制明亮模式 */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* 强制深色模式 */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* 默认隐藏深色 Logo，显示浅色 Logo */
+.logo-dark { display: none; }
+.logo-light { display: block; }
+
+/* 当系统为深色，或手动设置为深色时 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo-light { display: none; }
+  :root:not([data-theme="light"]) .logo-dark { display: block; }
+}
+
+:root[data-theme="dark"] .logo-light { display: none; }
+:root[data-theme="dark"] .logo-dark { display: block; }
+
+/* ========== 全局字体设置 ========== */
+* {
+  font-family: var(--global-font);
+  font-variation-settings: var(--font-variation);
+}
+
+html, body {
+  /* 使用 clip 代替 hidden，既能防止横向抖动，又不破坏粘性动画 */
+  overflow-x: clip; 
+  /* 确保宽度正确 */
+  width: 100%;
+  position: relative;
+}
+
+/* ========== 全局滚动条美化 ========== */
+
+/* Webkit 核心浏览器 (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+  width: 12px;  /* 调整为斜纹样式中的宽度 */
+  height: 12px; /* 调整横向滚动条高度 */
+}
+
+::-webkit-scrollbar-thumb {
+  /* 斜纹拼色样式 */
+  background-color: var(--primary-color);
+  background-image: -webkit-linear-gradient(
+    45deg, 
+    rgba(255, 255, 255, .4) 25%, 
+    transparent 25%, 
+    transparent 50%, 
+    rgba(255, 255, 255, .4) 50%, 
+    rgba(255, 255, 255, .4) 75%, 
+    transparent 75%, 
+    transparent
+  );
+  border-radius: 2em; /* 胶囊圆角 */
+  
+  /* 保持原有边框和背景裁剪 */
+  border: 2px solid light-dark(#f7f9fe, #212121); /* 边框颜色与轨道匹配 */
+  background-clip: content-box; /* 让背景色仅填充在内盒，不覆盖边框区域 */
+  
+  transition: background-color 0.3s ease, border-width 0.2s ease;
+}
+
+/* 鼠标悬停在滚动条上时 */
+@media (hover: hover) {
+  ::-webkit-scrollbar-thumb:hover {
+    display: block !important;
+    
+    /* 边框变窄，视觉上滑块变粗 */
+    border-width: 1px;
+  }
+}
+
+/* 正在拖拽滚动条时 */
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--primary-color);
+  border-width: 1px;
+  background-color: color-mix(in srgb, var(--primary-color), black 20%);
+  background-image: -webkit-linear-gradient(
+    45deg, 
+    rgba(255, 255, 255, .2) 25%, 
+    transparent 25%, 
+    transparent 50%, 
+    rgba(255, 255, 255, .2) 50%, 
+    rgba(255, 255, 255, .2) 75%, 
+    transparent 75%, 
+    transparent
+  );
+}
+
+/* 横竖滚动条交接处 */
+::-webkit-scrollbar-corner {
+  background: light-dark(#f7f9fe, #212121);
+}
+
+/* 减少动效偏好设置 */
+@media (prefers-reduced-motion: reduce) {
+  ::-webkit-scrollbar-thumb {
+    transition: none;
+  }
+}
+
+/* ========== 全局文字选中美化 ========== */
+::selection {
+  background: var(--primary-color);
+  color: #ffffff; /* 选中文字强制反白，提高对比度 */
+  -webkit-text-fill-color: #ffffff;
+  text-shadow: none; /* 去除可能存在的阴影，保持干净 */
+}
+
+/* 针对 Firefox 的兼容写法 */
+::-moz-selection {
+  background: var(--primary-color);
+  color: #ffffff;
+  text-shadow: none;
+}

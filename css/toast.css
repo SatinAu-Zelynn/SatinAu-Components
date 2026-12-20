@@ -1,0 +1,41 @@
+/*
+  Copyright 2025-2026 缎金SatinAu
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+*/
+
+/* ========== iOS 风格提示 (Toast) ========== */
+.toast {
+  position: fixed;
+  bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 30px);
+  left: 50%;
+  transform: translateX(-50%) translateY(20px) scale(0.95);
+  padding: 12px 20px;
+  border-radius: var(--border-radius-md);
+  font-size: 15px;
+  font-weight: 500;
+  background: light-dark(rgba(255,255,255,0.5), rgba(30,30,30,0.5));
+  color: var(--word-color);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.2), inset 0 0 20px rgba(255,255,255,0.15);
+  border: 1px solid light-dark(rgba(255,255,255,0.35),rgba(255,255,255,0.12));
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10050;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+
+  &.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1.05); 
+    &.done { transform: translateX(-50%) translateY(0) scale(1); }
+  }
+}
