@@ -1,0 +1,222 @@
+/*
+  Copyright 2025-2026 缎金SatinAu
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+*/
+
+/* ========== 统一类液态玻璃浮动菜单令牌（选择菜单 / 通用右键菜单 / 对象右键菜单） ========== */
+:root {
+  --satin-menu-bg: light-dark(rgba(255, 255, 255, 0.62), rgba(40, 40, 44, 0.62));
+  --satin-menu-backdrop: blur(30px) saturate(190%);
+  --satin-menu-border: 1px solid light-dark(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.12));
+  --satin-menu-radius: 22px;
+  --satin-menu-padding: 6px;
+  --satin-menu-shadow:
+    0 20px 48px light-dark(rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0.5)),
+    inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.14)),
+    inset 0 0 0 1px light-dark(rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.04));
+  --satin-menu-color: var(--word-color);
+  --satin-menu-muted-color: light-dark(rgba(17, 17, 17, 0.52), rgba(245, 245, 245, 0.52));
+  --satin-menu-divider-color: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.1));
+  --satin-menu-item-radius: 14px;
+  --satin-menu-item-hover-bg: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.08));
+  --satin-menu-item-active-bg: light-dark(rgba(0, 0, 0, 0.07), rgba(255, 255, 255, 0.11));
+}
+
+/* ========== 下拉菜单（与个人网站字体风格选择器完全一致） ========== */
+.setting-item:has(.custom-select-wrapper.open) {
+  z-index: 100;
+  position: relative;
+}
+
+.custom-select-wrapper {
+  position: relative;
+  display: inline-flex;
+  justify-content: flex-end;
+  align-items: center;
+  user-select: none;
+  width: auto;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.custom-select-trigger {
+  display: inline-flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  margin-right: -6px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: light-dark(rgba(0, 0, 0, 0.56), rgba(255, 255, 255, 0.56));
+  line-height: 1.3;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  box-shadow: none;
+  cursor: var(--custom-cursor, pointer);
+  transition: opacity 0.16s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .custom-select-trigger:hover {
+    background: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.08));
+    color: var(--word-color);
+  }
+}
+
+.custom-select-trigger:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+.custom-select-wrapper.open .custom-select-trigger {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.custom-select-trigger .arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: auto;
+  height: auto;
+  border: none;
+  margin: 0;
+  transform: none;
+  opacity: 0.72;
+}
+
+.custom-select-trigger .select-chevron-icon {
+  width: 12px;
+  height: 15px;
+  display: block;
+  stroke: currentColor;
+}
+
+/* 展开动画由 Web Animations API (select.js / GlobalMenu.js) 驱动，此处不加 CSS transform transition */
+.custom-options {
+  display: none;
+}
+
+.custom-options.is-portal {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  position: fixed;
+  isolation: isolate;
+  padding: var(--satin-menu-padding);
+  box-sizing: border-box;
+  z-index: 10025;
+  min-width: 196px;
+  max-width: min(280px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+
+  background: var(--satin-menu-bg);
+  -webkit-backdrop-filter: var(--satin-menu-backdrop);
+  backdrop-filter: var(--satin-menu-backdrop);
+  border: var(--satin-menu-border);
+  border-radius: var(--satin-menu-radius);
+  box-shadow: var(--satin-menu-shadow);
+  color: var(--satin-menu-color);
+
+  overflow: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  user-select: none;
+  pointer-events: none;
+}
+
+.custom-options.is-portal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.custom-options.is-portal.is-closing {
+  pointer-events: none;
+}
+
+.custom-option {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 14px;
+  border-radius: var(--satin-menu-item-radius);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--satin-menu-color);
+  background: transparent;
+  cursor: var(--custom-cursor, pointer);
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
+  outline: none;
+  flex-shrink: 0;
+}
+
+@media (hover: hover) {
+  .custom-option:hover {
+    background: var(--satin-menu-item-hover-bg);
+  }
+}
+
+.custom-option:active,
+.custom-option.is-selecting,
+.custom-option:focus-visible {
+  background: var(--satin-menu-item-active-bg);
+}
+
+.custom-option.selected {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.custom-option .select-check-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  color: var(--primary-color);
+  opacity: 0;
+  transform: scale(0.65);
+  transition: opacity 0.16s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.custom-option.selected .select-check-icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-select-trigger,
+  .custom-options.is-portal,
+  .custom-options.is-portal.is-closing,
+  .custom-option,
+  .custom-option .select-check-icon {
+    transition: none !important;
+    filter: none !important;
+  }
+}
+
+:root.disable-animation .custom-select-trigger,
+:root.disable-animation .custom-options.is-portal,
+:root.disable-animation .custom-options.is-portal.is-closing,
+:root.disable-animation .custom-option,
+:root.disable-animation .custom-option .select-check-icon {
+  transition: none !important;
+  filter: none !important;
+}
